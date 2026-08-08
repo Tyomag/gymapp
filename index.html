@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<meta name="theme-color" content="#14161a" />
+<title>Дневник тренировок</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<header class="app-header">
+  <div class="app-header-inner">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M2 9h2v6H2zM4 10h1.5v4H4zM20 9h2v6h-2zM18.5 10H20v4h-1.5zM6 8h1.6v8H6zM7.6 10.5h8.8v3H7.6zM16.4 8H18v8h-1.6z"/></svg>
+    </span>
+    <div>
+      <div class="app-title">Дневник тренировок</div>
+      <div class="app-subtitle" id="header-date"></div>
+    </div>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- СЕГОДНЯ -->
+  <section id="view-today" class="view">
+    <div id="today-volume-strip" class="volume-strip"></div>
+    <div id="today-content"></div>
+  </section>
+
+  <!-- КАЛЕНДАРЬ -->
+  <section id="view-calendar" class="view">
+    <div class="calendar-nav">
+      <button id="cal-prev" class="icon-btn" aria-label="Предыдущий месяц">‹</button>
+      <div id="cal-month-label" class="cal-month-label"></div>
+      <button id="cal-next" class="icon-btn" aria-label="Следующий месяц">›</button>
+    </div>
+    <div id="cal-grid" class="cal-grid"></div>
+    <div id="cal-details" class="cal-details"></div>
+  </section>
+
+  <!-- ПРОГРЕСС -->
+  <section id="view-progress" class="view">
+    <div id="progress-content"></div>
+  </section>
+
+  <!-- НАСТРОЙКИ -->
+  <section id="view-settings" class="view">
+    <div id="settings-content"></div>
+  </section>
+
+</main>
+
+<nav class="bottom-nav" id="bottom-nav">
+  <button class="nav-btn active" data-view="today">
+    <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 3l9 8h-3v9h-5v-6H11v6H6v-9H3z"/></svg>
+    <span>Сегодня</span>
+  </button>
+  <button class="nav-btn" data-view="calendar">
+    <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M7 2v2H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zM5 9h14v10H5V9z"/></svg>
+    <span>Календарь</span>
+  </button>
+  <button class="nav-btn" data-view="progress">
+    <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M4 20V10h3v10H4zm6.5 0V4h3v16h-3zM17 20v-7h3v7h-3z"/></svg>
+    <span>Прогресс</span>
+  </button>
+  <button class="nav-btn" data-view="settings">
+    <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 .06-1 7.6 7.6 0 0 0-.06-1l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.5 7.5 0 0 0-1.73-1L14.5 2.5a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 0-.5.5l-.36 2.7a7.5 7.5 0 0 0-1.73 1l-2.39-.96a.5.5 0 0 0-.6.22L2.5 8.78a.5.5 0 0 0 .12.64L4.66 11a7.6 7.6 0 0 0 0 2l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.4.31.6.22l2.39-.96c.53.43 1.11.77 1.73 1l.36 2.7c.03.25.25.5.5.5h4c.25 0 .47-.2.5-.5l.36-2.7a7.5 7.5 0 0 0 1.73-1l2.39.96c.22.09.47 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64L19.4 13zM12 15.5A3.5 3.5 0 1 1 15.5 12 3.5 3.5 0 0 1 12 15.5z"/></svg>
+    <span>Настройки</span>
+  </button>
+</nav>
+
+<script src="data.js"></script>
+<script src="storage.js"></script>
+<script src="progression.js"></script>
+<script src="charts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
